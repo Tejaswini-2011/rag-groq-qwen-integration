@@ -18,19 +18,18 @@
 |    • Project Overview                                                  |
 |    • Technologies Used                                                 |
 |    • Instructions                                                      |
-|    (Improvement #1 - Better Sidebar)                                  |
+|    • LLM Provider Selection (Groq / Qwen)                              |
+|    (Enhanced Sidebar)                                                  |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
 | 3. Main Page displays title & project description                     |
-|    (Improvement #2 - Better Page Layout)                              |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
 | 4. User uploads one or multiple PDF documents                         |
-|    (Enhancement #11 - Multiple PDF Upload)                            |
 +-----------------------------------------------------------------------+
                                 |
                                 v
@@ -41,7 +40,6 @@
 |    • Split into chunks                                                |
 |    • Generate embeddings                                              |
 |    • Store vectors in ChromaDB                                        |
-|    (Improvement #4 - Processing Spinner)                              |
 +-----------------------------------------------------------------------+
                                 |
                                 v
@@ -57,12 +55,11 @@
                                 v
 +-----------------------------------------------------------------------+
 | 8. Display PDF Information Card                                       |
-|    • Uploaded File Names                                               |
+|    • Uploaded File Names                                              |
 |    • Total Files                                                      |
 |    • Total File Size                                                  |
 |    • Total Pages                                                      |
 |    • Total Chunks                                                     |
-|    (Improvement #3 - PDF Information Card)                            |
 +-----------------------------------------------------------------------+
                                 |
                                 v
@@ -71,6 +68,7 @@
 |    RecursiveCharacterTextSplitter                                     |
 |    chunk_size = 500                                                   |
 |    chunk_overlap = 100                                                |
+|    (Optimized Chunking Strategy)                                      |
 +-----------------------------------------------------------------------+
                                 |
                                 v
@@ -91,12 +89,13 @@
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 13. Convert question into embedding                                   |
+| 13. Convert Question into Embedding                                   |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
 | 14. Perform Semantic Similarity Search in ChromaDB                    |
+|     Retrieve Top Matching Chunks                                      |
 +-----------------------------------------------------------------------+
                                 |
                      +----------+----------+
@@ -111,54 +110,74 @@
                  |                             |
                  v                             v
 +--------------------------------+    +--------------------------------+
-| Retrieve Best Matching Chunk   |    | Display detailed               |
+| Retrieve Best Matching Chunks  |    | Display                        |
 | from Vector Database           |    | "Information Not Found"        |
-|                                |    | with user guidance             |
-|                                |    | (Improvement #7)               |
 +--------------------------------+    +--------------------------------+
                  |
                  v
 +-----------------------------------------------------------------------+
-| 15. Display Answer in Professional Answer Card                        |
-|     (Improvement #5 - Better Answer Card)                             |
+| 15. User Selects LLM Provider                                         |
+|                                                                       |
+|      • Groq (Cloud LLM)                                               |
+|      • Qwen 2.5 (Local via Ollama)                                    |
+|                                                                       |
+|     (NEW Enhancement - Dual LLM Support)                              |
++-----------------------------------------------------------------------+
+                 |
+        +--------+--------+
+        |                 |
+        v                 v
++----------------+   +----------------------+
+| Groq API       |   | Ollama Local Server  |
+| Llama 3.1      |   | Qwen 2.5             |
++----------------+   +----------------------+
+        |                 |
+        +--------+--------+
+                 |
+                 v
++-----------------------------------------------------------------------+
+| 16. Generate Final AI Answer                                          |
+|     using selected LLM Provider                                       |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 16. Display Confidence Score based on similarity                      |
-|     (Enhancement #12 - Confidence Score)                              |
+| 17. Display Professional Answer Card                                  |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 17. Display Source Page Number                                        |
-|     (Improvement #6 - Source Page Number)                             |
+| 18. Display Confidence Score                                          |
+|     Based on Top Semantic Similarity Score                            |
+|     (Optimized Confidence Calculation)                                |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 18. Save Question & Answer into Session Chat History                  |
-|     (Improvement #8 - Chat History)                                   |
+| 19. Display Source Page Number                                        |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 19. User can Download Chat History as a Text File                     |
-|     (Enhancement #13 - Download Chat History)                         |
+| 20. Save Question & Answer into Session Chat History                  |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 20. User can Clear Current Session                                    |
-|     using Clear Chat Button                                           |
-|     (Improvement #9 - Clear Chat Button)                              |
+| 21. User can Download Chat History                                    |
 +-----------------------------------------------------------------------+
                                 |
                                 v
 +-----------------------------------------------------------------------+
-| 21. Display Professional Footer                                       |
-|     • Developed by Sai Tejaswini                                      |
-|     • Built with Streamlit • LangChain • Hugging Face • ChromaDB      |
-|     (Improvement #10 - Footer)                                        |
+| 22. User can Clear Current Session                                    |
++-----------------------------------------------------------------------+
+                                |
+                                v
++-----------------------------------------------------------------------+
+| 23. Display Professional Footer                                       |
+|                                                                       |
+| • Developed by Sai Tejaswini                                          |
+| • Built with Streamlit • LangChain • Hugging Face                     |
+| • ChromaDB • Groq • Ollama • Qwen                                     |
 +-----------------------------------------------------------------------+
 ```
